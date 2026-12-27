@@ -1,0 +1,7 @@
+<suite name="Selenium Swag Labs E2E Suite" verbose="1">
+    <test name="Swag Labs UI Tests">
+        <classes>
+            <class name="com.khadeeja.qa.tests.SauceDemoTest"/>
+        </classes>
+    </test>
+</suite>
