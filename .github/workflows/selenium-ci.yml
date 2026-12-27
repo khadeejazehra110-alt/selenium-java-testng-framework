@@ -25,12 +25,13 @@ jobs:
       - name: Run Selenium TestNG Suite
         run: mvn clean test
 
-      - name: Upload TestNG Reports & Screenshots
+      - name: Upload ExtentReports, TestNG Reports & Screenshots
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: selenium-testng-reports-and-screenshots
+          name: selenium-extent-reports-and-screenshots
           path: |
+            target/extent-reports/
             target/surefire-reports/
             target/screenshots/
           retention-days: 14
