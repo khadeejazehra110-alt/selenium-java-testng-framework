@@ -1,11 +1,18 @@
 package com.khadeeja.qa.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class InventoryPage {
     private final WebDriver driver;
+    private final WebDriverWait wait;
     private final By pageTitle = By.cssSelector(".title");
     private final By addBackpackButton = By.id("add-to-cart-sauce-labs-backpack");
     private final By cartBadge = By.cssSelector(".shopping_cart_badge");
@@ -15,18 +22,19 @@ public class InventoryPage {
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     public String getPageTitle() {
-        return driver.findElement(pageTitle).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pageTitle)).getText();
     }
 
     public void addBackpackToCart() {
-        driver.findElement(addBackpackButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(addBackpackButton)).click();
     }
 
     public String getCartBadgeCount() {
-        return driver.findElement(cartBadge).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge)).getText();
     }
 
     public boolean hasCartBadge() {
@@ -34,11 +42,13 @@ public class InventoryPage {
     }
 
     public void openCart() {
-        driver.findElement(cartLink).click();
+        WebElement link = wait.until(ExpectedConditions.elementToBeClickable(cartLink));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+        wait.until(ExpectedConditions.urlContains("cart.html"));
     }
 
     public void sortByValue(String value) {
-        new Select(driver.findElement(sortDropdown)).selectByValue(value);
+        new Select(wait.until(ExpectedConditions.elementToBeClickable(sortDropdown))).selectByValue(value);
     }
 
     public String getFirstItemPrice() {
