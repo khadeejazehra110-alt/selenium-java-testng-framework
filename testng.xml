@@ -1,4 +1,7 @@
 <suite name="Selenium Swag Labs E2E Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.khadeeja.qa.reporting.ExtentTestListener"/>
+    </listeners>
     <test name="Swag Labs UI Tests">
         <classes>
             <class name="com.khadeeja.qa.tests.SauceDemoTest"/>
