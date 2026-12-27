@@ -2,9 +2,14 @@ package com.khadeeja.qa.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class CartAndCheckoutPage {
     private final WebDriver driver;
+    private final WebDriverWait wait;
     private final By cartItemName = By.cssSelector(".inventory_item_name");
     private final By removeBackpackButton = By.id("remove-sauce-labs-backpack");
     private final By checkoutButton = By.id("checkout");
@@ -17,10 +22,12 @@ public class CartAndCheckoutPage {
 
     public CartAndCheckoutPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     public String getFirstCartItemName() {
-        return driver.findElement(cartItemName).getText();
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartItemName)).getText();
     }
 
     public int getCartItemCount() {
@@ -28,22 +35,24 @@ public class CartAndCheckoutPage {
     }
 
     public void removeBackpack() {
-        driver.findElement(removeBackpackButton).click();
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+        wait.until(ExpectedConditions.elementToBeClickable(removeBackpackButton)).click();
     }
 
     public void proceedToCheckout(String firstName, String lastName, String postalCode) {
-        driver.findElement(checkoutButton).click();
-        driver.findElement(firstNameInput).sendKeys(firstName);
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+        wait.until(ExpectedConditions.elementToBeClickable(checkoutButton)).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameInput)).sendKeys(firstName);
         driver.findElement(lastNameInput).sendKeys(lastName);
         driver.findElement(postalCodeInput).sendKeys(postalCode);
         driver.findElement(continueButton).click();
     }
 
     public void finishOrder() {
-        driver.findElement(finishButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(finishButton)).click();
     }
 
     public String getOrderConfirmationHeader() {
-        return driver.findElement(completeHeader).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(completeHeader)).getText();
     }
 }
