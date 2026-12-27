@@ -2,9 +2,12 @@
     <listeners>
         <listener class-name="com.khadeeja.qa.reporting.ExtentTestListener"/>
     </listeners>
-    <test name="Swag Labs UI Tests">
+    <test name="Swag Labs Feature Suites">
         <classes>
-            <class name="com.khadeeja.qa.tests.SauceDemoTest"/>
+            <class name="com.khadeeja.qa.tests.LoginTest"/>
+            <class name="com.khadeeja.qa.tests.InventoryTest"/>
+            <class name="com.khadeeja.qa.tests.CartTest"/>
+            <class name="com.khadeeja.qa.tests.CheckoutTest"/>
         </classes>
     </test>
 </suite>
